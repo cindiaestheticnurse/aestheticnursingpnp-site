@@ -47,16 +47,16 @@
     probation: { tag: "Investigation & Probation Support", name: "Investigation & Probation Support", price: "By Consult",
       line: "For providers facing a Board complaint, investigation or Accusation, or on probation. Coordinated with your attorney.",
       cta: ["Book a Free Consult", BOOK] },
-    complete: { tag: "Path 3 · Complete Practice", name: "Practice Review + Manuals + Implementation", price: "Introductory Price From $3,995",
-      line: "The full document set, a mock audit, team training, and rollout support until it\u2019s running.",
+    complete: { tag: "Path 3 · Complete Practice", name: "Practice Review + Manuals + Implementation", price: "",
+      line: "A Practice Audit, the full document set with consents, patient instructions, GFE examples, charting guidelines, team training, and rollout support for 60 days.",
       cta: ["Build My Manual", "https://theaestheticmanual.com/", true] },
-    manual: { tag: "Path 2 · Essential Practice", name: "Manual Set", price: "Introductory Price From $1,950",
+    manual: { tag: "Path 2 · Essential Practice", name: "Manual Set", price: "$1,950 - $5,200.00",
       line: "Your state-specific policy and procedure manual set, branded and implementation-ready for you and your Medical Director to review and approve.",
       cta: ["Build My Manual", "https://theaestheticmanual.com/", true] },
-    audit: { tag: "Path 1 · Compliance Audit", name: "Practice Review", price: "$950",
-      line: "Practice review including business setup, workflows, Medical Director information, oversight, current staff, policies & procedures, and documentation.",
+    audit: { tag: "Path 1 · Compliance Audit", name: "Practice Review", price: "",
+      line: "Practice review including business setup, workflows, Medical Director information, oversight, current staff, policies & procedures, documentation, website review and marketing.",
       cta: ["Request an Audit", BOOK] },
-    keep: { tag: "Path 4 · Practice Consulting", name: "Consulting Retainer", price: "$350/Month for 12 Months",
+    keep: { tag: "Path 4 · Practice Consulting", name: "Consulting Retainer", price: "Per Quarter",
       line: "Standing access for clinical and compliance questions, annual reviews, and document updates.",
       cta: ["Schedule a Consult", BOOK] }
   };
@@ -164,7 +164,7 @@
     return '<h2 id="rc-h" tabindex="-1">Your State Blueprint</h2>' +
       '<div class="rc-score"><div><b>' + ready.length + ' of 8</b><br><span>READY TODAY</span></div><div><b>' + g.length + '</b><br><span>' + (g.length === 1 ? "GAP" : "GAPS") + " TO CLOSE</span></div></div>" +
       '<div class="rc-res"><div>' + gapHtml + readyHtml + '</div><div>' +
-      '<div class="rc-next"><p class="t">YOUR NEXT STEP \u00B7 ' + esc(p.tag.toUpperCase()) + "</p><h3>" + esc(p.name) + '</h3><p class="p">' + esc(p.price) + "</p><p>" + esc(p.line) + "</p>" +
+      '<div class="rc-next"><p class="t">YOUR NEXT STEP \u00B7 ' + esc(p.tag.toUpperCase()) + "</p><h3>" + esc(p.name) + '</h3>' + (p.price ? '<p class="p">' + esc(p.price) + "</p>" : "") + "<p>" + esc(p.line) + "</p>" +
       '<a class="rc-btn" href="' + p.cta[1] + '"' + (p.cta[2] ? ' target="_blank" rel="noopener"' : "") + ">" + esc(p.cta[0]) + (p.cta[2] ? '<span class="rc-hp"> (Opens in a New Tab)</span>' : "") + "</a>" +
       '<a class="more" href="' + SERV + '">See All Solutions & Pricing</a></div>' + side +
       '<div class="rc-side"><span class="rc-lbl">WHAT IT COSTS</span><p style="margin:6px 0 0"><b>21 of 35</b> ended in 3 years\u2019 license probation. Median Cost Recovery owed to the Board was <b>$10,000</b> (21 cases); the highest was <b>$74,297</b>.</p><p class="rc-note" style="margin:6px 0 0">Cost Recovery excludes attorney fees, probation monitoring and lost income.</p></div>' +
@@ -180,7 +180,7 @@
     var g = gaps(), p = PATHS[route()];
     var L = ["State Blueprint \u00B7 Board Readiness Check", "State: " + stateName(S.state), "Role: " + ((ROLES.filter(function (r) { return r.id === S.role; })[0] || {}).label || ""), "Ready: " + (8 - g.length) + " of 8", ""];
     Q.forEach(function (q) { L.push(q.n + " [" + ({ yes: "Yes", no: "No", unsure: "Not Sure" }[S.a[q.id]] || "") + "] " + q.text); });
-    L.push("", "Suggested Next Step: " + p.tag + " \u2013 " + p.name + " (" + p.price + ")");
+    L.push("", "Suggested Next Step: " + p.tag + " \u2013 " + p.name + (p.price ? " (" + p.price + ")" : ""));
     return L.join("\n");
   }
   function render(focus) {
